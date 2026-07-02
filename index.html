@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickChord — Chord Arranger</title>
+  <meta name="description" content="Build simple backing tracks by dragging chords into a timeline. Pick instruments, patterns and tempo, then hit play." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">🎹</span>
+      <div>
+        <h1>QuickChord</h1>
+        <p class="tagline">Drag chords onto the timeline to build a backing track</p>
+      </div>
+    </div>
+    <div class="transport">
+      <button id="playBtn" class="btn btn-primary" title="Play / Stop (Space)">
+        <span class="play-icon">▶</span><span class="play-label">Play</span>
+      </button>
+      <label class="ctrl">
+        <span>Tempo</span>
+        <div class="tempo-wrap">
+          <input id="tempo" type="range" min="50" max="200" value="100" />
+          <output id="tempoOut">100 BPM</output>
+        </div>
+      </label>
+      <label class="ctrl toggle">
+        <input id="loop" type="checkbox" checked />
+        <span>Loop</span>
+      </label>
+      <label class="ctrl toggle">
+        <input id="bass" type="checkbox" checked />
+        <span>Bass</span>
+      </label>
+      <label class="ctrl toggle">
+        <input id="metronome" type="checkbox" />
+        <span>Click</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Chord palette -->
+    <section class="panel palette" aria-label="Chord palette">
+      <div class="panel-head">
+        <h2>Chords</h2>
+        <p class="hint">Drag a chord onto the timeline →</p>
+      </div>
+
+      <div class="palette-controls">
+        <label class="mini">
+          <span>Root</span>
+          <select id="rootSelect"></select>
+        </label>
+        <label class="mini">
+          <span>Quality</span>
+          <select id="qualitySelect"></select>
+        </label>
+        <button id="addChord" class="btn btn-ghost" title="Add current chord to the end of the timeline">+ Add to timeline</button>
+      </div>
+
+      <div id="chordGrid" class="chord-grid" aria-label="Common chords"></div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="panel timeline-panel" aria-label="Timeline">
+      <div class="panel-head">
+        <h2>Timeline</h2>
+        <div class="timeline-actions">
+          <button id="addBar" class="btn btn-ghost" title="Add an empty bar">+ Bar</button>
+          <button id="clearTimeline" class="btn btn-ghost danger" title="Remove all bars">Clear</button>
+        </div>
+      </div>
+      <div id="timeline" class="timeline" aria-label="Drop chords here"></div>
+      <p class="hint center">Tip: drag chords to reorder, double-click a bar to clear it.</p>
+    </section>
+
+    <!-- Instrument / arrangement -->
+    <section class="panel inst-panel" aria-label="Instrument">
+      <div class="panel-head">
+        <h2>Sound</h2>
+      </div>
+
+      <label class="field">
+        <span>Instrument</span>
+        <div id="instrumentList" class="instrument-list"></div>
+      </label>
+
+      <label class="field">
+        <span>Playing style</span>
+        <select id="patternSelect"></select>
+      </label>
+
+      <label class="field">
+        <span>Volume</span>
+        <input id="volume" type="range" min="0" max="100" value="80" />
+      </label>
+
+      <div class="preset-row">
+        <button id="saveBtn" class="btn btn-ghost">Save</button>
+        <button id="loadBtn" class="btn btn-ghost">Load</button>
+        <button id="demoBtn" class="btn btn-ghost">Load demo</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Built with the Web Audio API · No sign-in, everything runs in your browser.</span>
+  </footer>
+
+  <script src="js/chords.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
